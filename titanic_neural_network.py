@@ -44,6 +44,7 @@ plt.title("Passengers by Embarkation Port")
 plt.xlabel("Embarkation Town")
 plt.ylabel("Passenger Count")
 plt.tight_layout()
+plt.savefig("embarkation_port_chart.png", dpi=150, bbox_inches="tight")
 plt.show()
 
 # 5. Prepare clean copy for MLPClassifier
@@ -80,7 +81,7 @@ print(f"\nTraining rows: {len(X_train)}, Test rows: {len(X_test)}")
 mlp = MLPClassifier(
     hidden_layer_sizes=(16, 8),
     activation="relu",
-    max_iter=500,
+    max_iter=1000,
     random_state=42,
 )
 mlp.fit(X_train_scaled, y_train)
